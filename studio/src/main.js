@@ -1,4 +1,78 @@
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { init3DStage } from './scene3d.js';
+
+gsap.registerPlugin(ScrollTrigger);
+
 (() => {
+  // 1. Boot Three.js 3D WebGL Stage
+  const stage3d = init3DStage();
+
+  // 2. GSAP ScrollTrigger 3D Lighting & Depth Mood Choreography
+  const sectionThemes = [
+    { id: '#top', key: 0xff4d6d, rim: 0x00e5ff },
+    { id: '#animated-videos', key: 0xf59e0b, rim: 0x00e5ff },
+    { id: '#gta6-clipping', key: 0xff32a6, rim: 0x00e5ff },
+    { id: '#full-form', key: 0x38bdf8, rim: 0x818cf8 },
+    { id: '#proprietary', key: 0x00e5ff, rim: 0x22c55e },
+    { id: '#services', key: 0xff4d6d, rim: 0xf59e0b }
+  ];
+
+  if (stage3d) {
+    sectionThemes.forEach(({ id, key, rim }) => {
+      const el = document.querySelector(id);
+      if (!el) return;
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 55%',
+        end: 'bottom 45%',
+        onEnter: () => stage3d.setSectionTheme(key, rim),
+        onEnterBack: () => stage3d.setSectionTheme(key, rim)
+      });
+    });
+  }
+
+  // Subtle GSAP entrance for section cards (always resolves visible)
+  gsap.utils.toArray('.section-head, .work-card, .code-card, .track-clip, .service-card').forEach((el) => {
+    gsap.fromTo(
+      el,
+      { y: 26, opacity: 0.25 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.65,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 92%',
+          once: true
+        }
+      }
+    );
+  });
+
+  // 3. Interactive 3D Card Tilt & Cursor Glare
+  const isTouch = window.matchMedia('(hover: none)').matches;
+  if (!isTouch) {
+    document.querySelectorAll('.tilt-3d').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        const rx = (0.5 - py) * 9;
+        const ry = (px - 0.5) * 11;
+        card.style.transform = `perspective(1100px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateZ(6px)`;
+        card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+        card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  // 4. Cinema Lightbox Modal
   const modal = document.getElementById('screening-modal');
   const modalVideo = document.getElementById('modal-video');
   const modalTitle = document.getElementById('modal-title');
@@ -10,7 +84,6 @@
   const modalTurnaround = document.getElementById('modal-turnaround');
   const modalClose = document.getElementById('modal-close');
 
-  // 1. Open Cinema Lightbox Modal for any playable project
   function openScreening(trigger) {
     const src = trigger.dataset.video;
     if (!src) return;
@@ -28,9 +101,7 @@
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
 
-    modalVideo.play().catch(() => {
-      // Autoplay with sound may require user click depending on browser state; controls remain visible.
-    });
+    modalVideo.play().catch(() => {});
   }
 
   function closeScreening() {
@@ -66,8 +137,7 @@
     }
   });
 
-  // 2. Smooth muted hover preview on cards (desktop pointers)
-  const isTouch = window.matchMedia('(hover: none)').matches;
+  // 5. Smooth muted hover preview on video cards
   if (!isTouch) {
     document.querySelectorAll('.media-box video').forEach((vid) => {
       const box = vid.closest('.media-box');
@@ -82,53 +152,7 @@
     });
   }
 
-  // 3. Portfolio category filtering
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const workCards = document.querySelectorAll('.work-card');
-  const reelsSection = document.getElementById('reels-group');
-  const cinemaSection = document.getElementById('cinema-group');
-
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      const filter = btn.dataset.filter;
-
-      workCards.forEach((card) => {
-        const cats = (card.dataset.category || '').split(' ');
-        const match = filter === 'all' || cats.includes(filter);
-        card.classList.toggle('hidden', !match);
-      });
-
-      if (reelsSection) {
-        const visibleReels = reelsSection.querySelectorAll('.work-card:not(.hidden)').length;
-        reelsSection.style.display = visibleReels > 0 ? '' : 'none';
-      }
-      if (cinemaSection) {
-        const visibleCinema = cinemaSection.querySelectorAll('.work-card:not(.hidden)').length;
-        cinemaSection.style.display = visibleCinema > 0 ? '' : 'none';
-      }
-    });
-  });
-
-  // 4. Live SMPTE Timecode HUD on Hero Monitor
-  const tcEl = document.getElementById('hero-tc');
-  const heroVid = document.getElementById('hero-video');
-  if (tcEl && heroVid) {
-    const updateTC = () => {
-      const t = heroVid.currentTime || 0;
-      const secs = Math.floor(t);
-      const frames = Math.floor((t - secs) * 30);
-      const mm = String(Math.floor(secs / 60)).padStart(2, '0');
-      const ss = String(secs % 60).padStart(2, '0');
-      const ff = String(frames).padStart(2, '0');
-      tcEl.textContent = `00:${mm}:${ss}:${ff}`;
-      requestAnimationFrame(updateTC);
-    };
-    requestAnimationFrame(updateTC);
-  }
-
-  // 5. Copy portfolio URL or Upwork pitch snippet
+  // 6. Copy Portfolio Link & Upwork Pitch Snippet
   const copyLinkBtn = document.getElementById('copy-portfolio-url');
   const copyPitchBtn = document.getElementById('copy-upwork-pitch');
   const toastEl = document.getElementById('copy-toast');
@@ -145,7 +169,7 @@
     const url = 'https://nizamps.github.io/studio/';
     try {
       await navigator.clipboard.writeText(url);
-      showToast('Copied portfolio URL: ' + url);
+      showToast('Copied 3D portfolio URL: ' + url);
     } catch {
       showToast('Portfolio URL: ' + url);
     }
@@ -153,16 +177,15 @@
 
   copyPitchBtn?.addEventListener('click', async () => {
     const pitch = [
-      'Short-Form Video Editor, DaVinci Resolve Specialist & Motion Technologist.',
-      'I turn raw footage, streams, and concepts into high-retention 9:16 Reels, Shorts, and TikToks — with sharp hook pacing, custom stylized captions, sound design, and color grading.',
-      'Portfolio & live playable showreel: https://nizamps.github.io/studio/',
-      'Custom video engineering: ClipForge AI (browser NLE) & Faceless Studio (automated FFmpeg/AI pipeline).'
+      '3D Animated Shorts Editor, GTA 6 / Gaming Clipper & DaVinci Resolve Specialist.',
+      'I produce high-retention 9:16 Stick3D animated explainers, gaming/stream clips with Vice City custom captions + human-natural voiceover, and full-form 16:9 narrative films.',
+      'Interactive 3D Portfolio & Playable Showreel: https://nizamps.github.io/studio/'
     ].join('\n\n');
     try {
       await navigator.clipboard.writeText(pitch);
-      showToast('Copied Upwork profile summary & portfolio link to clipboard.');
+      showToast('Copied Upwork profile summary & 3D portfolio link to clipboard.');
     } catch {
-      showToast('Copy failed — please copy manually from the page.');
+      showToast('Copy failed — please copy manually.');
     }
   });
 })();

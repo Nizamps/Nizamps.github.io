@@ -1,0 +1,17 @@
+{
+  "name": "nizam-3d-studio-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Interactive 3D WebGL Video Editing, DaVinci Resolve & Animation Studio Portfolio",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --sourcemap --format=esm --outfile=app.bundle.js"
+  },
+  "dependencies": {
+    "gsap": "^3.12.7",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
