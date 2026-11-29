@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nizamuddin PS — Short-Form Reels, DaVinci Resolve & Motion Studio</title>
+  <meta name="description" content="Video editor, DaVinci Resolve colorist, and code-driven animation technologist. High-retention 9:16 Reels, Shorts, TikToks, narrative edits, and custom AI video pipelines." />
+
+  <!-- Open Graph / Upwork & Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nizamuddin PS — Reels, DaVinci Resolve & Motion Studio" />
+  <meta property="og:description" content="Watch playable 9:16 Shorts, DaVinci Resolve edits, animated storytelling, and custom AI video tools." />
+  <meta property="og:url" content="https://nizamps.github.io/studio/" />
+  <meta property="og:image" content="https://nizamps.github.io/studio/media/film-20000-years.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">
+        <span class="rec-dot" aria-hidden="true"></span>
+        <span>NIZAM STUDIO</span>
+        <span class="brand-tag">4K · 60FPS</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary Navigation">
+        <a href="#work">Selected Cuts</a>
+        <a href="#engineering">Video Tech</a>
+        <a href="#pipeline">Workflow</a>
+        <a href="#services">Upwork Packages</a>
+        <a href="#contact">Hire Me</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-ghost btn-sm" href="../">RevOps Profile</a>
+        <a class="btn btn-primary btn-sm" href="#contact">Book an Edit →</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="status-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            Available for Upwork Contracts · 24–48h Shorts Turnaround
+          </div>
+
+          <h1>
+            High-retention <span class="grad">Reels, Resolve Cuts</span> &amp; Motion Built to Hold Attention.
+          </h1>
+
+          <p class="hero-sub">
+            I’m <strong>Nizamuddin PS</strong> — a video editor and creative technologist crafting punchy
+            <strong>9:16 Reels, YouTube Shorts &amp; TikToks</strong>, narrative edits in <strong>DaVinci Resolve</strong>,
+            and code-driven animations &amp; AI video pipelines.
+          </p>
+
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#work">Watch Playable Reels ↓</a>
+            <a class="btn btn-ghost" href="#services">View Upwork Packages</a>
+            <button class="btn btn-ghost" id="copy-portfolio-url" type="button">Copy Portfolio Link</button>
+          </div>
+
+          <div class="hero-specs">
+            <span>FORMATS: <b>9:16 Vertical · 16:9 Cinema</b></span>
+            <span>POST: <b>DaVinci Resolve · Color &amp; SFX</b></span>
+            <span>CODE: <b>FFmpeg · Python · Blender</b></span>
+          </div>
+        </div>
+
+        <!-- LIVE FEATURED 9:16 MONITOR -->
+        <div class="hero-stage">
+          <div class="monitor-card">
+            <div class="monitor-hud">
+              <span>SRC: VICE_ACTION_REEL.MP4</span>
+              <span class="tc" id="hero-tc">00:00:00:00</span>
+            </div>
+
+            <div
+              class="monitor-screen"
+              role="button"
+              tabindex="0"
+              aria-label="Play featured vertical action reel with sound"
+              data-video="media/reel-vice-action.mp4"
+              data-poster="media/reel-vice-action.jpg"
+              data-kicker="FEATURED 9:16 REEL"
+              data-title="High-Energy Action Cut — Vice City Drift"
+              data-desc="Fast-paced 9:16 vertical edit crafted for maximum first-3-second hook retention, kinetic movement cuts, and tight audio sync."
+              data-format="9:16 Vertical · 60fps Master"
+              data-tools="DaVinci Resolve · Motion Pacing"
+              data-role="Editing, Pacing & Sound"
+              data-turnaround="24 hours"
+            >
+              <video
+                id="hero-video"
+                src="media/reel-vice-action.mp4"
+                poster="media/reel-vice-action.jpg"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              ></video>
+              <div class="monitor-overlay">
+                <span class="safe-pill">9:16 · CLICK FOR AUDIO</span>
+                <div class="monitor-caption">
+                  <h3>Action Hook &amp; Rhythm Cut</h3>
+                  <p>Vertical framing · Zero dead air · Sound-driven cuts</p>
+                </div>
+              </div>
+              <div class="play-fab" aria-hidden="true">▶</div>
+            </div>
+          </div>
+
+          <div class="monitor-telemetry">
+            <div class="floating-chip">
+              <div class="k">Retention Craft</div>
+              <div class="v">3-Sec Hook &amp; Captions</div>
+            </div>
+
+            <div class="floating-chip">
+              <div class="k">Engineering Edge</div>
+              <div class="v">ClipForge AI &amp; FFmpeg</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL & CAPABILITY STRIP -->
+    <section class="tool-strip" aria-label="Core Production Stack">
+      <div class="wrap tool-strip-inner">
+        <div class="tool-item">
+          <span class="tool-badge">POST</span>
+          <strong>DaVinci Resolve</strong> — Cuts, Color &amp; Fairlight Audio
+        </div>
+        <div class="tool-item">
+          <span class="tool-badge">9:16</span>
+          <strong>Reels &amp; Shorts</strong> — Hooks, Captions &amp; Pacing
+        </div>
+        <div class="tool-item">
+          <span class="tool-badge">3D / CODE</span>
+          <strong>Blender &amp; Python</strong> — Procedural Motion Graphics
+        </div>
+        <div class="tool-item">
+          <span class="tool-badge">AUTO</span>
+          <strong>FFmpeg &amp; AI</strong> — Faceless &amp; Batch Clipping
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOWREEL / WORK GRID -->
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Screening Room · Hover to Preview · Click for Full Audio</div>
+            <h2>Selected Cuts &amp; Animated Works</h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+            <button class="filter-btn active" data-filter="all" type="button">All Work (5)</button>
+            <button class="filter-btn" data-filter="shorts" type="button">Short-Form 9:16 (3)</button>
+            <button class="filter-btn" data-filter="cinema" type="button">Animation &amp; Film (2)</button>
+          </div>
+        </div>
+
+        <!-- 9:16 VERTICAL REELS -->
+        <div id="reels-group">
+          <div class="reels-grid">
+            <!-- Reel 1 -->
+            <article class="work-card" data-category="shorts">
+              <div
+                class="media-box vertical"
+                role="button"
+                tabindex="0"
+                aria-label="Play Neon Dialogue Hook reel"
+                data-video="media/reel-neon-hook.mp4"
+                data-poster="media/reel-neon-hook.jpg"
+                data-kicker="SHORT-FORM 9:16 · DIALOGUE REEL"
+                data-title="Neon Night Cut — Dialogue &amp; Pacing"
+                data-desc="Extracted and reframed from 1440p60 source footage into a crisp 9:16 vertical short with clean bottom-third subtitles, atmospheric low-light contrast, and tight dialogue rhythm."
+                data-format="1080×1920 · 60fps Master"
+                data-tools="DaVinci Resolve · Subtitles"
+                data-role="Reframing, Pacing & Captions"
+                data-turnaround="24 hours"
+              >
+                <video src="media/reel-neon-hook.mp4" poster="media/reel-neon-hook.jpg" muted loop playsinline preload="metadata"></video>
+                <div class="media-top-badges">
+                  <span class="badge-dark badge-accent">9:16 REEL</span>
+                  <span class="badge-dark">60 FPS MASTER</span>
+                </div>
+                <span class="play-pill">▶ Watch w/ Audio</span>
+              </div>
+              <div class="card-body">
+                <div class="card-kicker">Short-Form · Dialogue &amp; Mood</div>
+                <h3>Neon Night Hook &amp; Subtitle Cut</h3>
+                <p>Tight 9:16 vertical framing from widescreen 1440p60 source with clean caption timing and atmospheric contrast.</p>
+                <div class="tag-row">
+                  <span class="tag">9:16 Reframe</span>
+                  <span class="tag">Captions</span>
+                  <span class="tag">Pacing</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Reel 2 -->
+            <article class="work-card" data-category="shorts">
+              <div
+                class="media-box vertical"
+                role="button"
+                tabindex="0"
+                aria-label="Play High-Energy Action Cut reel"
+                data-video="media/reel-vice-action.mp4"
+                data-poster="media/reel-vice-action.jpg"
+                data-kicker="SHORT-FORM 9:16 · ACTION EDIT"
+                data-title="Vice City Action &amp; Motion Rhythm"
+                data-desc="High-tempo vertical showcase built around an immediate visual hook, punchy cut cadence, and kinetic street sequence pacing designed for Reels &amp; Shorts feeds."
+                data-format="1080×1920 · 60fps Master"
+                data-tools="Pacing · Sound Sync · Vertical Cut"
+                data-role="Hook Design & Action Cut"
+                data-turnaround="24 hours"
+              >
+                <video src="media/reel-vice-action.mp4" poster="media/reel-vice-action.jpg" muted loop playsinline preload="metadata"></video>
+                <div class="media-top-badges">
+                  <span class="badge-dark badge-accent">9:16 REEL</span>
+                  <span class="badge-dark">ACTION HOOK</span>
+                </div>
+                <span class="play-pill">▶ Watch w/ Audio</span>
+              </div>
+              <div class="card-body">
+                <div class="card-kicker">Short-Form · High-Tempo Action</div>
+                <h3>Vice City Drift &amp; Kinetic Cut</h3>
+                <p>Scroll-stopping opening frame, dynamic pacing shifts, and crisp motion rhythm built for Reels &amp; Shorts retention.</p>
+                <div class="tag-row">
+                  <span class="tag">Hook First</span>
+                  <span class="tag">60fps Cut</span>
+                  <span class="tag">SFX Sync</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Reel 3 -->
+            <article class="work-card" data-category="shorts">
+              <div
+                class="media-box vertical"
+                role="button"
+                tabindex="0"
+                aria-label="Play Bayou Narrative Short reel"
+                data-video="media/reel-bayou-cut.mp4"
+                data-poster="media/reel-bayou-cut.jpg"
+                data-kicker="SHORT-FORM 9:16 · SCENE EXTRACT"
+                data-title="Bayou Extraction — Story-Driven Short"
+                data-desc="Part of a 16-reel batch pipeline turning a 60-minute gameplay/stream episode into standalone 40-second vertical story arcs with readable captions and zero filler."
+                data-format="1080×1920 · 16-Reel Series"
+                data-tools="Stream Clipping · Caption Pipeline"
+                data-role="Moment Selection & Batch Edit"
+                data-turnaround="48h / 10-pack"
+              >
+                <video src="media/reel-bayou-cut.mp4" poster="media/reel-bayou-cut.jpg" muted loop playsinline preload="metadata"></video>
+                <div class="media-top-badges">
+                  <span class="badge-dark badge-accent">9:16 REEL</span>
+                  <span class="badge-dark">16-REEL BATCH</span>
+                </div>
+                <span class="play-pill">▶ Watch w/ Audio</span>
+              </div>
+              <div class="card-body">
+                <div class="card-kicker">Short-Form · Long-to-Short Series</div>
+                <h3>Bayou Scene — Batch Stream Clipping</h3>
+                <p>One of 16 vertical episodes carved out of a 1440p60 long-form recording with clean dialogue pacing and captions.</p>
+                <div class="tag-row">
+                  <span class="tag">Long → Shorts</span>
+                  <span class="tag">Batch Pipeline</span>
+                  <span class="tag">Subtitles</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 16:9 ANIMATION & CINEMA -->
+        <div id="cinema-group">
+          <div class="cinema-grid">
+            <!-- Film 1: 20,000 Years -->
+            <article class="work-card" data-category="cinema">
+              <div
+                class="media-box wide"
+                role="button"
+                tabindex="0"
+                aria-label="Play 20,000 Years animated short film"
+                data-video="media/film-20000-years.mp4"
+                data-poster="media/film-20000-years.jpg"
+                data-kicker="ANIMATED SHORT FILM · 16:9"
+                data-title="20,000 Years — Prehistoric Survival Story"
+                data-desc="18-second excerpt from a ~4-minute 1080p animated narrative film. Features atmospheric snow &amp; firelight scene assembly, narration-synced subtitles, and cinematic pacing."
+                data-format="1920×1080 Master · 3m 58s Full"
+                data-tools="DaVinci Resolve · Narration & SFX"
+                data-role="Assembly, Subtitles & Grade"
+                data-turnaround="3–5 days"
+              >
+                <video src="media/film-20000-years.mp4" poster="media/film-20000-years.jpg" muted loop playsinline preload="metadata"></video>
+                <div class="media-top-badges">
+                  <span class="badge-dark">16:9 ANIMATED SHORT</span>
+                  <span class="badge-dark">3M 58S FILM EXCERPT</span>
+                </div>
+                <span class="play-pill">▶ Watch Excerpt</span>
+              </div>
+              <div class="card-body">
+                <div class="card-kicker">Narrative Film · Story &amp; Sound</div>
+                <h3>20,000 Years — Animated Short Film</h3>
+                <p>Atmospheric storytelling cut from a 4-minute 1080p animated short, balancing snow-swept establishing shots, narration pacing, and subtitle readability.</p>
+                <div class="tag-row">
+                  <span class="tag">Story Pacing</span>
+                  <span class="tag">Narration Sync</span>
+                  <span class="tag">1080p Cinema</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Motion 2: Ice Age Storm Procedural Sequence -->
+            <article class="work-card" data-category="cinema">
+              <div
+                class="media-box wide"
+                role="button"
+                tabindex="0"
+                aria-label="Play Ice Age Approaching Storm procedural animation"
+                data-video="media/anim-ice-age-storm.mp4"
+                data-poster="media/anim-ice-age-storm.jpg"
+                data-kicker="CODE-DRIVEN ANIMATION · PYTHON + SFX"
+                data-title="Ice Age Storm — Procedural Python Sequence"
+                data-desc="14-second procedural compositing sequence generated directly with Python scripts (render_sequence.py) and synthesized audio (generate_audio.py) — layering parallax landscapes, snowfall, and atmospheric drift."
+                data-format="1920×1080 · 30fps Code Render"
+                data-tools="Python · Procedural Audio · FFmpeg"
+                data-role="Code Animation & Synth Audio"
+                data-turnaround="2–4 days"
+              >
+                <video src="media/anim-ice-age-storm.mp4" poster="media/anim-ice-age-storm.jpg" muted loop playsinline preload="metadata"></video>
+                <div class="media-top-badges">
+                  <span class="badge-dark">CODE-DRIVEN VFX</span>
+                  <span class="badge-dark">PYTHON + SYNTH SFX</span>
+                </div>
+                <span class="play-pill">▶ Watch Sequence</span>
+              </div>
+              <div class="card-body">
+                <div class="card-kicker">Code-Driven Animation · Procedural VFX</div>
+                <h3>Ice Age Storm — Python Motion Sequence</h3>
+                <p>14-second layered sequence rendered programmatically via Python and paired with a custom-synthesized storm soundscape.</p>
+                <div class="tag-row">
+                  <span class="tag">Python Compositing</span>
+                  <span class="tag">Synth Audio</span>
+                  <span class="tag">FFmpeg</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOM VIDEO ENGINEERING (GITHUB PROOF) -->
+    <section class="section" id="engineering" style="padding-top: 20px;">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Open-Source Engineering · Why Clients Hire Me</div>
+            <h2>I Don’t Just Edit Video — I Build Video Tools.</h2>
+          </div>
+          <p>
+            Unlike typical freelance editors, I build custom NLE editors, FFmpeg automation pipelines, and AI-assisted workflows. That means faster turnarounds, repeatable brand templates, and reliable batch delivery.
+          </p>
+        </div>
+
+        <div class="tools-grid">
+          <div class="code-card">
+            <div class="code-card-head">
+              <span class="repo-pill">github.com/Nizamps/Ai-video-editor</span>
+              <span class="mono" style="font-size:0.72rem;color:var(--ink-muted);">TypeScript · Canvas 2D · AI</span>
+            </div>
+            <h3>ClipForge AI — Multitrack Browser NLE</h3>
+            <p>
+              Built a frame-accurate non-linear video editor in the browser with SMPTE timecodes, real-time Canvas 2D + Web Audio compositing, keyframe easing curves, LUT color presets, and an AI timeline planning agent.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Frame-Accurate Timebase</span>
+              <span class="tag">Keyframe Engine</span>
+              <span class="tag">LUT Presets</span>
+              <span class="tag">SRT/VTT Export</span>
+            </div>
+            <div class="code-card-foot">
+              <span class="mono" style="font-size:0.74rem;color:var(--ink-dim);">Proof of deep NLE &amp; compositing mastery</span>
+              <a class="ext-link" href="https://github.com/Nizamps/Ai-video-editor" target="_blank" rel="noopener">Inspect Repo ↗</a>
+            </div>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card-head">
+              <span class="repo-pill">github.com/Nizamps/faceless-reel</span>
+              <span class="mono" style="font-size:0.72rem;color:var(--ink-muted);">FFmpeg · Gemini · Supabase</span>
+            </div>
+            <h3>Faceless Studio — Automated 4K Shorts Pipeline</h3>
+            <p>
+              Engineered an end-to-end automated short-video production system that scripts, narrates, scores, illustrates 4K scene frames, and animates/assembles ready-to-upload MP4 episodes daily via GitHub Actions &amp; FFmpeg.
+            </p>
+            <div class="tag-row">
+              <span class="tag">FFmpeg Assembly</span>
+              <span class="tag">4K Vertical MP4</span>
+              <span class="tag">Daily Automation</span>
+              <span class="tag">Faceless Channels</span>
+            </div>
+            <div class="code-card-foot">
+              <span class="mono" style="font-size:0.74rem;color:var(--ink-dim);">Ideal for high-volume Shorts channels</span>
+              <a class="ext-link" href="https://github.com/Nizamps/faceless-reel" target="_blank" rel="noopener">Inspect Repo ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NLE TIMELINE WORKFLOW -->
+    <section class="section" id="pipeline">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Production Process</div>
+            <h2>From Raw Footage to Scroll-Stopping Cut</h2>
+          </div>
+          <p>A repeatable 4-stage editing pipeline built for YouTubers, podcasters, gaming creators, and brands.</p>
+        </div>
+
+        <div class="timeline-panel">
+          <div class="timeline-ruler">
+            <span>00:00:00:00</span>
+            <span>00:00:03:00 (HOOK)</span>
+            <span>00:00:15:00 (PACE)</span>
+            <span>00:00:30:00 (PAYOFF)</span>
+            <span>00:00:45:00 (EXPORT)</span>
+          </div>
+
+          <div class="workflow-tracks">
+            <div class="track-clip">
+              <div class="track-num">V1 · 01 INGEST &amp; HOOK</div>
+              <h4>Moment Mining</h4>
+              <p>Scrub long streams, podcasts, or raw A-roll to isolate the strongest 3-second visual/audio hook and trim every dead breath.</p>
+            </div>
+
+            <div class="track-clip">
+              <div class="track-num">A1 · 02 RHYTHM &amp; SFX</div>
+              <h4>Retention Pacing</h4>
+              <p>Frame-tight J/L cuts, risers, subtle whooshes, and loudness-normalized dialogue (-14 LUFS) so viewers stay past 15 seconds.</p>
+            </div>
+
+            <div class="track-clip">
+              <div class="track-num">V2 · 03 GRADE &amp; TYPE</div>
+              <h4>DaVinci &amp; Captions</h4>
+              <p>Consistent skin-safe color grade in DaVinci Resolve plus bold, high-contrast kinetic captions that read cleanly on mobile.</p>
+            </div>
+
+            <div class="track-clip">
+              <div class="track-num">OUT · 04 DELIVERY</div>
+              <h4>Multi-Platform Master</h4>
+              <p>Delivered in crisp 1080×1920 60fps/30fps MP4 ready for Reels, Shorts, and TikTok — plus thumbnail frames &amp; SRT files.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UPWORK SERVICE PACKAGES -->
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Upwork Offerings</div>
+            <h2>Clear Scopes. Fast Turnarounds.</h2>
+          </div>
+          <p>Pick a focused sprint or an ongoing weekly retainer — every package includes revision rounds and clean Drive delivery.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card featured">
+            <span class="popular-tag">Most Requested on Upwork</span>
+            <h3>Viral Short-Form Pack</h3>
+            <p class="desc">Turn podcasts, talking-head shoots, or gaming VODs into high-retention 9:16 Reels, YouTube Shorts, and TikToks.</p>
+            <ul class="deliverables">
+              <li>5 to 15 vertical 9:16 edits (30–60s each)</li>
+              <li>Hook-first restructuring &amp; dead-air removal</li>
+              <li>Word-by-word or bold stylized captions</li>
+              <li>SFX hits, risers &amp; loudness normalization</li>
+              <li>Safe-zone framing for IG, TikTok &amp; YT</li>
+            </ul>
+            <div class="turnaround">
+              <span>TURNAROUND</span>
+              <b>24–48 hrs / batch</b>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <span class="popular-tag" style="background:rgba(0,229,255,0.1);border-color:rgba(0,229,255,0.28);color:#7dd3fc;">DaVinci Resolve Post</span>
+            <h3>YouTube &amp; Narrative Editing</h3>
+            <p class="desc">Full story assembly, B-roll integration, clean Fairlight audio mixing, and color grading for long-form creators and brands.</p>
+            <ul class="deliverables">
+              <li>Multi-cam or A-roll + B-roll story cut</li>
+              <li>DaVinci Resolve color correction &amp; look</li>
+              <li>Dialogue cleanup, EQ &amp; music ducking</li>
+              <li>Lower thirds, callouts &amp; subtle motion</li>
+              <li>16:9 4K/1080p master + 2 vertical cutdowns</li>
+            </ul>
+            <div class="turnaround">
+              <span>TURNAROUND</span>
+              <b>2–4 days</b>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <span class="popular-tag" style="background:rgba(245,158,11,0.12);border-color:rgba(245,158,11,0.3);color:#fcd34d;">Code &amp; Motion Edge</span>
+            <h3>3D Motion &amp; Automated Pipelines</h3>
+            <p class="desc">Code-driven animated explainers, Blender 3D vertical motion graphics, or automated FFmpeg/AI faceless content workflows.</p>
+            <ul class="deliverables">
+              <li>Custom Blender / code-driven 3D shorts</li>
+              <li>Procedural data/product animations</li>
+              <li>Automated FFmpeg caption &amp; clip pipelines</li>
+              <li>Faceless channel workflow setup</li>
+              <li>Clean source scripts + rendered MP4s</li>
+            </ul>
+            <div class="turnaround">
+              <span>TURNAROUND</span>
+              <b>3–5 days</b>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENT FAQ -->
+    <section class="section" id="faq" style="padding-top: 10px;">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Upwork Readiness</div>
+            <h2>Quick Answers Before We Start</h2>
+          </div>
+        </div>
+
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h4>How do we transfer footage and review drafts?</h4>
+            <p>Send raw footage via Google Drive, Dropbox, or Frame.io. You receive organized MP4 exports with clear version numbers and fast revision turnarounds.</p>
+          </div>
+          <div class="faq-item">
+            <h4>Can you match my existing channel’s caption &amp; pacing style?</h4>
+            <p>Yes — share 1–2 reference reels or brand fonts/colors and I’ll build a reusable DaVinci Resolve / caption template so every video stays visually consistent.</p>
+          </div>
+          <div class="faq-item">
+            <h4>Do you offer a paid or quick test cut?</h4>
+            <p>Yes. For ongoing weekly retainers on Upwork, we can start with a single paid trial Reel or 60-second edit to lock in pacing, captions, and audio balance.</p>
+          </div>
+          <div class="faq-item">
+            <h4>What timezone &amp; communication workflow do you use?</h4>
+            <p>Based in Bengaluru (IST, UTC+5:30) with flexible overlap for US, UK, EU, and Middle East clients — async overnight delivery so edits land in your inbox by morning.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / HIRE CTA -->
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="cta-box">
+          <div class="eyebrow" style="margin-bottom:14px;">Ready for Your Next Upload</div>
+          <h2>Let’s turn your raw footage into clips people finish watching.</h2>
+          <p>
+            Send a brief, raw link, or reference style. Happy to jump into an Upwork contract, single trial edit, or recurring weekly Reels retainer.
+          </p>
+          <div class="cta-actions">
+            <a
+              class="btn btn-primary"
+              href="mailto:nizamuddinps2@gmail.com?subject=Video%20Editing%20%2F%20Reels%20Project%20Inquiry&body=Hi%20Nizamuddin%2C%0A%0AI%20checked%20out%20your%20video%20studio%20portfolio%20and%20would%20like%20to%20discuss%20an%20editing%20project.%0A%0AProject%20type%3A%0ATarget%20turnaround%3A%0A"
+            >Email for Project →</a>
+            <button class="btn btn-ghost" id="copy-upwork-pitch" type="button">Copy Upwork Intro + Link</button>
+            <a class="btn btn-ghost" href="https://github.com/Nizamps" target="_blank" rel="noopener">GitHub (@Nizamps)</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/nizamuddinps-b38191311" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+          <div class="copy-toast" id="copy-toast" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© 2026 Nizamuddin PS · Video Editing, DaVinci Resolve &amp; Motion Studio · Bengaluru, India</div>
+      <div class="footer-links">
+        <a href="mailto:nizamuddinps2@gmail.com">nizamuddinps2@gmail.com</a>
+        <a href="https://github.com/Nizamps" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/nizamuddinps-b38191311" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="../">RevOps Portfolio ←</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CINEMA LIGHTBOX MODAL -->
+  <div class="modal" id="screening-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-player">
+        <video id="modal-video" controls playsinline></video>
+      </div>
+      <div class="modal-info">
+        <div class="modal-top">
+          <div>
+            <div class="eyebrow" id="modal-kicker" style="margin-bottom:6px;">PROJECT PREVIEW</div>
+            <h3 id="modal-title">Title</h3>
+          </div>
+          <button class="modal-close" id="modal-close" type="button" aria-label="Close video player">✕</button>
+        </div>
+
+        <p id="modal-desc"></p>
+
+        <div class="modal-specs">
+          <div><span>FORMAT</span><b id="modal-format">-</b></div>
+          <div><span>TOOLS</span><b id="modal-tools">-</b></div>
+          <div><span>SCOPE</span><b id="modal-role">-</b></div>
+          <div><span>TURNAROUND</span><b id="modal-turnaround">-</b></div>
+        </div>
+
+        <div style="margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;">
+          <a
+            class="btn btn-primary btn-sm"
+            href="mailto:nizamuddinps2@gmail.com?subject=Edit%20Inquiry%20from%20Portfolio"
+          >Request Similar Edit →</a>
+          <a class="btn btn-ghost btn-sm" href="#services" onclick="document.getElementById('modal-close').click()">See Packages</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
